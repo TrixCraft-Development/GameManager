@@ -1,0 +1,29 @@
+name: GameManager
+version: '${version}'
+description: ${description}
+main: de.nitrox.gameManager.GameManager
+loader: de.nitrox.gameManager.GameManagerLoader
+api-version: '26.2'
+load: POSTWORLD
+
+authors: [ Nitrox_XD ]
+
+softdepend: [ LocalesManager ]
+
+permissions:
+  gamemanager.admin:
+    description: Allows access to all GameManager admin commands.
+    default: op
+    children:
+      gamemanager.status: true
+      gamemanager.run: true
+      gamemanager.reload: true
+  gamemanager.status:
+    description: View active servers and gamemode status.
+    default: op
+  gamemanager.run:
+    description: Force run a configured command.
+    default: op
+  gamemanager.reload:
+    description: Reload the GameManager configuration.
+    default: op

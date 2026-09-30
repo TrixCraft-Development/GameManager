@@ -1,0 +1,58 @@
+# How often (in ticks) the manager checks player counts and starts countdowns.
+check-interval-ticks: 20
+
+# How many empty servers/worlds should be kept ready in addition to the configured minimum.
+# Set to 0 to only start exactly min-servers.
+reserve-empty-servers: 0
+
+# Global placeholders for commands:
+#   {gamemode}      - the gamemode key
+#   {display_name}  - the gamemode display name
+#   {server_id}     - unique id of the managed server instance
+#   {world_name}    - alias for {server_id}, useful when gamemodes use worlds
+#   {min_players}   - min players required to start
+#   {max_players}   - max players allowed on the server/world
+#   {countdown}     - configured countdown in seconds
+#
+# Commands that start with "/" are dispatched as server console commands.
+# All other commands are executed as shell commands in the server's working directory.
+
+# Dynamically define as many gamemodes as you want.
+gamemodes:
+  pvp:
+    # Display name used in messages.
+    display-name: "PVP"
+    # If true, existing worlds matching this gamemode's prefix are deleted on startup
+    # before new ones are created. Useful to remove dead worlds after a crash/restart.
+    cleanup-on-start: true
+    # Minimum number of worlds that should always exist for this gamemode.
+    min-servers: 1
+    # Hard cap of worlds that may exist at the same time.
+    max-servers: 1
+    # How many players must be in a world before the round countdown starts.
+    min-players: 2
+    # Maximum players allowed per world.
+    max-players: 2
+    # Countdown in seconds before the game starts once min-players is reached.
+    countdown-seconds: 30
+    # Commands triggered for this gamemode.
+    commands:
+      # Run for every world instance that is created until min-servers is reached.
+      # Adjust the generator (-g) and environment to your needs.
+      server_start: "/mv clone PVP {world_name}"
+      # Run when the countdown reaches 0 and the round begins.
+      game_start: "/say [DEBUG] The {display_name} game is starting in world {world_name}!"
+      # Run when the game/round stops.
+      game_stop: "/mv delete {world_name}"
+
+#  skywars:
+#    display-name: "SkyWars"
+#    min-servers: 1
+#    max-servers: 5
+#    min-players: 4
+#    max-players: 12
+#    countdown-seconds: 60
+#    commands:
+#      server_start: "/say Starting a new {display_name} world: {world_name}"
+#      game_start: "/say {display_name} game {world_name} is starting now!"
+#      game_stop: "/say {display_name} game {world_name} has ended."

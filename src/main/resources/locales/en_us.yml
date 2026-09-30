@@ -1,0 +1,31 @@
+prefix: "<dark_gray>[<aqua>GameManager<dark_gray>]<reset> "
+
+command:
+  no-permission: "%prefix%<red>You do not have permission to use this command."
+  only-player: "%prefix%<red>This command can only be used by a player."
+  usage: "%prefix%<yellow>Usage: <white>/gamemanager <status|run|reload>"
+  unknown-subcommand: "%prefix%<red>Unknown subcommand: <white>%subcommand%"
+  gamemode-not-found: "%prefix%<red>Gamemode <white>%gamemode% <red>not found."
+  trigger-not-found: "%prefix%<red>Trigger <white>%trigger% <red>not found. Valid: server_start, game_start, game_stop."
+  server-not-found: "%prefix%<red>Server <white>%server_id% <red>not found for gamemode <white>%gamemode%<red>."
+  run-success: "%prefix%<green>Executed <white>%trigger% <green>for gamemode <white>%gamemode%<green>."
+  reload-success: "%prefix%<green>Configuration reloaded."
+  reload-failed: "%prefix%<red>Configuration reload failed. Check the console for details."
+
+status:
+  header: "%prefix%<yellow>Active servers overview:"
+  total: "%prefix% <gray>Total active servers: <white>%total%"
+  gamemode: "%prefix% <dark_gray>- <aqua>%display_name% <dark_gray>(<gray>%gamemode%<dark_gray>)"
+  servers: "%prefix%   <gray>Servers: <white>%active%<gray>/<white>%max% <gray>(min: <white>%min%<gray>)"
+  countdown: "%prefix%   <gray>Countdown: <white>%remaining%<gray>s / <white>%countdown%<gray>s"
+  players: "%prefix%   <gray>Players: <white>%players%<gray>/<white>%max_players%"
+  no-servers: "%prefix%   <gray>No active servers."
+
+general:
+  locales-unavailable: "%prefix%<red>LocalesManager is not available. Using fallback messages."
+  server-started: "%prefix%<green>Started server <white>%server_id% <green>for gamemode <white>%gamemode%<green>."
+  server-start-failed: "%prefix%<red>Failed to start server <white>%server_id% <red>for gamemode <white>%gamemode%<red>."
+  game-starting: "%prefix%<green>The game is starting on <white>%server_id% <green>after <white>%countdown%<green> seconds!"
+  game-stopped: "%prefix%<yellow>Game stopped on <white>%server_id%<yellow>."
+  command-executed: "%prefix%<gray>Executed command: <white>%command%"
+  command-failed: "%prefix%<red>Command failed: <white>%command%"
